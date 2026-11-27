@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" fill="none">
+  <rect width="560" height="360" rx="20" fill="#F8FAFC"/>
+  <text x="40" y="44" fill="#0F172A" font-family="Inter, sans-serif" font-size="18" font-weight="700">Urban Commuter Transport Share (%)</text>
+  <!-- Horizontal Bar Chart -->
+  <text x="40" y="106" fill="#334155" font-family="Inter, sans-serif" font-size="14" font-weight="600">Rail Transit</text>
+  <rect x="148" y="88" width="294" height="26" rx="8" fill="#6366F1"/>
+  <text x="454" y="106" fill="#0F172A" font-family="Inter, sans-serif" font-size="14" font-weight="700">42%</text>
+
+  <text x="40" y="162" fill="#334155" font-family="Inter, sans-serif" font-size="14" font-weight="600">City Bus</text>
+  <rect x="148" y="144" width="196" height="26" rx="8" fill="#3B82F6"/>
+  <text x="356" y="162" fill="#0F172A" font-family="Inter, sans-serif" font-size="14" font-weight="700">28%</text>
+
+  <text x="40" y="218" fill="#334155" font-family="Inter, sans-serif" font-size="14" font-weight="600">Private Car</text>
+  <rect x="148" y="200" width="126" height="26" rx="8" fill="#F59E0B"/>
+  <text x="286" y="218" fill="#0F172A" font-family="Inter, sans-serif" font-size="14" font-weight="700">18%</text>
+
+  <text x="40" y="274" fill="#334155" font-family="Inter, sans-serif" font-size="14" font-weight="600">Cycling</text>
+  <rect x="148" y="256" width="84" height="26" rx="8" fill="#10B981"/>
+  <text x="244" y="274" fill="#0F172A" font-family="Inter, sans-serif" font-size="14" font-weight="700">12%</text>
+</svg>

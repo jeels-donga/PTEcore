@@ -1,0 +1,189 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  STUDENT
+  ADMIN
+}
+
+enum TestType {
+  PRACTICE
+  MOCK
+}
+
+enum SkillSection {
+  SPEAKING
+  WRITING
+  READING
+  LISTENING
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum NotificationType {
+  PREDICTION
+  WARNING
+  INFO
+}
+
+model User {
+  id            String         @id @default(uuid())
+  name          String
+  email         String         @unique
+  passwordHash  String
+  role          UserRole       @default(STUDENT)
+  avatarUrl     String?
+  accessExpires DateTime
+  streakDays    Int            @default(0)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  attempts      TestAttempt[]
+  notifications Notification[]
+  vocabItems    VocabItem[]
+}
+
+model Test {
+  id          String        @id @default(uuid())
+  slug        String        @unique
+  title       String
+  type        TestType
+  theme       String
+  iconPath    String
+  durationMin Int           @default(120)
+  description String?
+  isActive    Boolean       @default(true)
+  sortOrder   Int
+  createdAt   DateTime      @default(now())
+
+  questions   Question[]
+  attempts    TestAttempt[]
+}
+
+model Question {
+  id              String           @id @default(uuid())
+  testId          String?
+  test            Test?            @relation(fields: [testId], references: [id], onDelete: Cascade)
+  section         SkillSection
+  category        String
+  itemCode        String?
+  title           String
+  prompt          String?
+  passage         String?
+  audioUrl        String?
+  audioScript     String?
+  imageUrl        String?
+  options         Json?
+  correctAnswer   Json?
+  sampleAnswer    String?
+  prepTimeSec     Int?
+  answerTimeSec   Int?
+  isImportantBank Boolean          @default(false)
+  submoduleSlug   String?
+  orderIndex      Int              @default(0)
+  createdAt       DateTime         @default(now())
+
+  answers         QuestionAnswer[]
+}
+
+model TestAttempt {
+  id             String           @id @default(uuid())
+  userId         String
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  testId         String
+  test           Test             @relation(fields: [testId], references: [id], onDelete: Cascade)
+  sectionScope   String
+  status         AttemptStatus    @default(IN_PROGRESS)
+  overallScore   Int              @default(10)
+  speakingScore  Int              @default(10)
+  writingScore   Int              @default(10)
+  readingScore   Int              @default(10)
+  listeningScore Int              @default(10)
+  accuracyPct    Int              @default(0)
+  correctCount   Int              @default(0)
+  attemptedCount Int              @default(0)
+  startedAt      DateTime         @default(now())
+  completedAt    DateTime?
+
+  answers        QuestionAnswer[]
+}
+
+model QuestionAnswer {
+  id              String      @id @default(uuid())
+  attemptId       String
+  attempt         TestAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  questionId      String
+  question        Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  responseText    String?
+  selectedOptions Json?
+  audioRecording  String?
+  score           Int         @default(0)
+  isCorrect       Boolean     @default(false)
+  feedback        String?
+  subskills       Json?
+  createdAt       DateTime    @default(now())
+
+  @@unique([attemptId, questionId])
+}
+
+model PredictionFile {
+  id        String   @id @default(uuid())
+  title     String
+  category  String
+  filePath  String
+  fileSize  Int
+  isNew     Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model LeaderboardEntry {
+  id             String   @id @default(uuid())
+  rank           Int
+  studentName    String
+  overallScore   Int
+  listeningScore Int
+  readingScore   Int
+  speakingScore  Int
+  writingScore   Int
+  badgeImageUrl  String?
+  createdAt      DateTime @default(now())
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String?
+  user      User?            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      NotificationType @default(INFO)
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+}
+
+model StudentReview {
+  id        String   @id @default(uuid())
+  name      String
+  rating    Int
+  feedback  String
+  avatarUrl String?
+  createdAt DateTime @default(now())
+}
+
+model VocabItem {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  word      String
+  phonetic  String?
+  meaning   String
+  createdAt DateTime @default(now())
+}
